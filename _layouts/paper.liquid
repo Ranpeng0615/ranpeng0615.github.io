@@ -1,0 +1,24 @@
+---
+---
+{% assign paper_url = entry.url %}
+{% if entry.arxiv %}{% assign paper_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}{% elsif entry.doi %}{% assign paper_url = entry.doi | prepend: 'https://doi.org/' %}{% endif %}
+{% assign pdf = entry.pdf %}{% if pdf %}{% unless pdf contains '://' %}{% assign pdf = pdf | prepend: '/assets/pdf/' | relative_url %}{% endunless %}{% endif %}
+<div id="{{ entry.key }}" class="{% if entry.highlight == 'true' %}highlight {% endif %}publication row clearfix">
+            {% include paper_preview.liquid %}
+            <div class="row-text">
+                <a class="publication-title bold" href="{{ paper_url | escape }}">{{ entry.title }}</a><br>
+                {%- assign co_first_count = entry.co_first_authors | default: 0 | plus: 0 -%}
+                {%- for author in entry.author_array -%}
+                  {% unless forloop.first %}, {% endunless %}
+                  {%- if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
+                    <span class="bold">{{ author.first }} {{ author.last }}</span>
+                  {%- else -%}
+                    {{ author.first }} {{ author.last }}
+                  {%- endif -%}
+                  {%- if forloop.index <= co_first_count -%}<sup>*</sup>{%- endif -%}
+                {%- endfor -%}<br>
+                {% if co_first_count > 0 %}<small>* Equal contribution.</small><br>{% endif %}
+                <span class="italic">{{ entry.booktitle | default: entry.journal }} {{ entry.year }}</span>{% if entry.note %} (<span class="bold" style="color: #f09228;">{{ entry.note }}</span>){% endif %}<br>
+                {% if entry.website %}<a class="btn btn-orange" href="{{ entry.website | escape }}">project page</a> / {% endif %}<a class="btn btn-red" href="{{ pdf | default: paper_url | escape }}">paper</a>{% if entry.code %} / <a class="btn" href="{{ entry.code | escape }}">code</a>{% endif %}{% if entry.doi %} / <a class="btn" href="https://doi.org/{{ entry.doi | escape }}">DOI</a>{% endif %}
+            </div>
+          </div>

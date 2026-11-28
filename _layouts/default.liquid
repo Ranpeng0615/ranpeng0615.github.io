@@ -1,0 +1,19 @@
+<html lang="{% if page.layout == 'post' %}zh-CN{% else %}en{% endif %}">
+<head>
+  {% include metadata.liquid %}
+  <link rel="stylesheet" href="{{ '/yzc_files/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/papers.css' | relative_url }}">
+  {% if page.layout == 'post' %}
+  <link rel="stylesheet" href="{{ '/assets/css/jekyll-pygments-themes-github.css' | relative_url }}">
+  {% include plugins/al_math_styles.liquid %}
+  {% endif %}
+</head>
+<body>
+  {% include profile_header.liquid %}
+  <div class="content" role="main" style="padding-bottom:64px">{{ content }}</div>
+  <div class="footer noselect">
+    <div class="footer-content"><a href="{{ '/blog/' | relative_url }}">Blog</a> / <a href="{{ '/publications/' | relative_url }}">Publications</a> · © {{ site.time | date: '%Y' }} {{ site.title }}. Template from <a href="https://github.com/nicklashansen/nicklashansen.github.io">Nicklas Hansen</a>, adapted by <a href="https://gemcollector.github.io/">Zhecheng Yuan</a>.</div>
+  </div>
+  {% if page.layout == 'post' %}{% include plugins/al_math_scripts.liquid %}{% endif %}
+</body>
+</html>
