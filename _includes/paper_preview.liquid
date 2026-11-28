@@ -1,0 +1,20 @@
+{% assign media_root = '/assets/img/publication_preview/' | relative_url %}
+{% if entry.preview_poster %}
+  <div class="row-media paper-preview">
+    {% if entry.preview_clip %}
+      <video controls muted playsinline loop preload="none"
+        aria-label="{{ entry.title | escape }} 演示片段"
+        poster="{{ media_root }}{{ entry.preview_poster }}"
+        src="{{ media_root }}{{ entry.preview_clip }}"></video>
+    {% elsif entry.youtube_id %}
+      <a class="play-preview" data-youtube="{{ entry.youtube_id }}"
+         aria-label="播放 {{ entry.title | escape }}"
+         href="https://www.youtube.com/watch?v={{ entry.youtube_id }}">
+        <img loading="lazy" src="{{ media_root }}{{ entry.preview_poster }}" alt="">
+
+      </a>
+    {% else %}
+      <img loading="lazy" src="{{ media_root }}{{ entry.preview_poster }}" alt="{{ entry.title | escape }} 主图">
+    {% endif %}
+  </div>
+{% endif %}

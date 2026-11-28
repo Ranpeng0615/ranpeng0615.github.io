@@ -1,0 +1,8 @@
+{% for post in site.posts limit: include.limit %}
+<article>
+  <p><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><br>
+  <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></p>
+</article>
+{% else %}
+<p>文章待更新。</p>
+{% endfor %}

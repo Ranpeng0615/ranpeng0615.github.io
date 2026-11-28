@@ -1,0 +1,16 @@
+<div class="header noselect">
+  <div class="content row">
+    <div class="header-portrait">
+      <img class="header-profile-picture" src="{{ '/yzc_files/portrait.webp' | relative_url }}" width="400" height="533" alt="Ranpeng Qiu with a robot">
+    </div>
+    <div class="header-text">
+      <div class="header-name"><h1>{% if page.url == '/' %}{{ site.title }}{% else %}<a class="home-link" href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endif %}</h1></div>
+      <div class="header-subtitle">Founding Researcher at Zeno AI</div>
+      <div class="header-links">
+        {% for profile in site.data.profile_links %}
+          {% if profile.url %}<a class="btn" href="{{ profile.url | escape }}">{{ profile.name }}</a>{% else %}<span class="profile-placeholder" role="link" aria-disabled="true">{{ profile.name }}</span>{% endif %}{% unless forloop.last %} / {% endunless %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
