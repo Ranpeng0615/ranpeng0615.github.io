@@ -1,0 +1,94 @@
+---
+layout: none
+permalink: /
+---
+<html lang="en"><head><meta charset="utf-8">
+      <title>Ranpeng (Evan) Qiu</title>
+      <meta name="author" content="Ranpeng (Evan) Qiu">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta property="og:title" content="Ranpeng (Evan) Qiu">
+      <meta property="og:description" content="Founding Researcher at Zeno AI">
+      <meta property="og:image" content="{{ "/yzc_files/portrait.webp" | absolute_url }}">
+      <meta property="og:url" content="{{ "/" | absolute_url }}">
+      <meta name="twitter:card" content="summary_large_image">
+      <link rel="stylesheet" href="./yzc_files/style.css">
+        <link rel="stylesheet" href="/assets/css/papers.css">
+</head>
+<body>{% include profile_header.liquid %}
+  <div class="content" style="padding-bottom: 64px;">
+      <div>
+
+          <p>
+              I am a student and a founding researcher at <a href="https://www.zenobot.ai/">Zeno AI</a>. I also work with <a href="https://www.weimingzhi.com/home">Weiming Zhi</a> as a research intern at the University of Sydney’s <a href="https://aus.bot/">Physical AI and Robotics Lab (PAIR Lab)</a>. As an undergraduate, I received China’s National Scholarship and the Zhejiang Provincial Government Scholarship.
+          </p>
+          <p>
+              I’m always happy to exchange ideas and hear different perspectives, so feel free to get in touch by <a href="mailto:ranpeng.qiu0714@gmail.com">email</a> or on <a href="https://www.linkedin.com/in/ranpeng-qiu-6b304839a/">LinkedIn</a>.
+          </p>
+      </div>
+
+      <div>
+          <h2 class="noselect">Research Interests</h2>
+          <p>
+              I study <span class="bold">robot collaboration</span> and <span class="bold">representation learning</span> to build general-purpose robots that can adapt to unfamiliar tasks.
+          </p>
+      </div>
+
+      <div>
+          <h2 class="noselect">Selected Publications</h2>
+          {% assign scholar = site.data.profile_links | where: "name", "Google Scholar" | first %}
+          <p>For a complete publication list, please see <a href="{{ scholar.url | escape }}">Google Scholar</a>.</p>
+
+          <div class="paper-list">{% bibliography --group_by none --query @*[selected=true] %}</div>
+      </div>
+      {% capture other_count %}{% bibliography_count --query @*[selected!=true] %}{% endcapture %}
+      {% assign other_count = other_count | plus: 0 %}
+      {% if other_count > 0 %}
+      <details open>
+          <summary>Other publications</summary>
+          <div class="paper-list">{% bibliography --group_by none --max 5 --query @*[selected!=true] %}</div>
+          {% if other_count > 5 %}
+            <details class="more-publications">
+              <summary><span class="when-closed">Show more</span><span class="when-open">Show less</span></summary>
+              <div class="paper-list">{% bibliography --group_by none --offset 5 --query @*[selected!=true] %}</div>
+            </details>
+          {% endif %}
+      </details>
+      {% endif %}
+      <section aria-labelledby="research-experience">
+          <h2 id="research-experience">Research Experience</h2>
+          <div class="experience-entry">
+              <img src="{{ '/assets/img/zeno-emblem.webp' | relative_url }}" width="56" height="56" alt="">
+              <div class="experience-info">
+                  <div class="experience-topline">
+                      <h3><a href="https://www.zenobot.ai/">Zeno AI</a></h3>
+                      <span class="experience-status"><time datetime="2025-12">Dec 2025</time> – Present</span>
+                  </div>
+                  <p>Founding Researcher</p>
+              </div>
+          </div>
+          <div class="experience-entry">
+              <img src="{{ '/assets/img/pairlab-emblem.webp' | relative_url }}" width="56" height="56" alt="">
+              <div class="experience-info">
+                  <div class="experience-topline">
+                      <h3><a href="https://aus.bot/">PAIR Lab, University of Sydney</a></h3>
+                      <span class="experience-status"><time datetime="2025-12">Dec 2025</time> – Present</span>
+                  </div>
+                  <p>Research Intern<br>Advisor: <a href="https://www.weimingzhi.com/home">Weiming Zhi</a></p>
+              </div>
+          </div>
+      </section>
+      <section aria-labelledby="honors">
+          <h2 id="honors">Honors and Awards</h2>
+          <ul class="awards-list">
+              <li>National Scholarship, China</li>
+              <li>Zhejiang Provincial Government Scholarship</li>
+          </ul>
+      </section>
+      {% include paper_player.liquid %}
+  </div>
+  <div class="footer noselect">
+      <div class="footer-content">
+          <a href="{{ '/blog/' | relative_url }}">Blog</a> / <a href="{{ '/publications/' | relative_url }}">Publications</a> · © {{ site.time | date: "%Y" }} Ranpeng (Evan) Qiu. Template from  <a style="color: white; text-decoration: underline;" href="https://github.com/nicklashansen/nicklashansen.github.io">Nicklas Hansen</a>.
+      </div>
+  </div>
+</body></html>

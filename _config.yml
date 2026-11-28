@@ -1,0 +1,81 @@
+title: Ranpeng (Evan) Qiu
+first_name: Ranpeng
+last_name: Qiu
+lang: zh-CN
+timezone: Asia/Shanghai
+description: Ranpeng (Evan) Qiu的论文和研究笔记。
+footer_text: '基于 <a href="https://github.com/alshedivat/al-folio">al-folio</a>'
+url: https://ranpeng0615.github.io
+baseurl: ""
+destination: dist
+include: ["_pages"]
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor, dist]
+permalink: /blog/:year/:title/
+theme: al_folio_core
+plugins:
+  - al_folio_core
+  - al_icons
+  - al_math
+  - al_citations
+  - jekyll-toc
+  - jekyll/scholar
+  - jekyll-email-protect
+  - jekyll-socials
+  - jekyll-regex-replace
+  - jekyll-3rd-party-libraries
+scholar:
+  first_name: [Ranpeng, R.]
+  last_name: [Qiu]
+  source: ./_bibliography
+  bibliography: papers.bib
+  sort_by: [year, eprint]
+  order: descending
+  bibliography_template: paper
+  style: apa
+  group_by: year
+  group_order: descending
+  query: "@*"
+navbar_fixed: false
+footer_fixed: false
+max_width: 860px
+enable_math: true
+enable_darkmode: false
+enable_publication_thumbnails: false
+icon: "✎"
+third_party_libraries:
+  download: false
+  google_fonts:
+    url:
+      fonts: https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap
+  mathjax:
+    integrity:
+      js: sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=
+    local:
+      fonts: output/chtml/fonts/woff-v2/
+    url:
+      fonts: https://cdn.jsdelivr.net/npm/mathjax@{{version}}/es5/output/chtml/fonts/woff-v2/
+      js: https://cdn.jsdelivr.net/npm/mathjax@{{version}}/es5/tex-mml-chtml.js
+    version: 3.2.2
+  fontawesome:
+    integrity:
+      css: sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=
+    url:
+      css: https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@{{version}}/css/all.min.css
+    version: 7.2.0
+  academicons:
+    integrity:
+      css: sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=
+    url:
+      css: https://cdn.jsdelivr.net/npm/academicons@{{version}}/css/academicons.min.css
+    version: 1.9.5
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio
+    allow_remote_loader: false
