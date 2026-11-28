@@ -36,7 +36,7 @@ permalink: /
       <div>
           <h2 class="noselect">Selected Publications</h2>
           {% assign scholar = site.data.profile_links | where: "name", "Google Scholar" | first %}
-          <p>For a complete publication list, please see <a href="{{ scholar.url | escape }}">Google Scholar</a>.</p>
+          <p>For a complete publication list, please see {% if scholar.url %}<a href="{{ scholar.url | escape }}">Google Scholar</a>{% else %}<span class="profile-placeholder" role="link" aria-disabled="true">Google Scholar</span>{% endif %}.</p>
 
           <div class="paper-list">{% bibliography --group_by none --query @*[selected=true] %}</div>
       </div>
